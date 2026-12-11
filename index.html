@@ -9,7 +9,7 @@
 <style>
   :root{
     --bg:#f7f1e9; --card:rgba(255,253,250,.93); --text:#33261c; --muted:#8a7360;
-    --accent:#a9714b; --navy:#3b2a1e; --shadow:0 10px 28px -10px rgba(107,79,54,.22);
+    --accent:#a9714b; --teal:#7f9174; --navy:#3b2a1e; --shadow:0 10px 28px -10px rgba(107,79,54,.22);
     --line:rgba(107,79,54,.10); --glass:rgba(255,252,247,.84);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -19,33 +19,41 @@
     background-attachment:fixed; height:100dvh; display:flex; flex-direction:column; overflow:hidden;
   }
   .hidden{display:none !important;}
+  h1,h2,h3,.serif{font-family:Fraunces,serif; font-weight:600; letter-spacing:-.01em; margin:0}
   
-  /* Login Screen */
+  /* Login */
   #login-screen{display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; padding:24px; text-align:center;}
-  h1{font-family:Fraunces,serif; font-size:36px; margin:0 0 8px;}
-  p{font-size:15px; color:var(--muted); margin:0 0 32px; max-width:280px; line-height:1.5;}
   .btn{background:var(--navy); color:#fff; border:0; border-radius:999px; padding:15px 24px; font-size:16px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; gap:10px; box-shadow:var(--shadow); cursor:pointer; width:100%;}
-  .btn:active{transform:scale(.98);}
-
+  
   /* App Layout */
   #app-screen{display:flex; flex-direction:column; height:100%; max-width:460px; margin:0 auto; width:100%; position:relative;}
-  
-  /* Screens */
   .screen{display:none; flex-direction:column; height:100%; overflow-y:auto; padding-bottom:100px;}
   .screen.active{display:flex;}
-  
   header{padding:24px 20px 16px; display:flex; justify-content:space-between; align-items:center;}
-  .user-av{width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg,#d3ab84,#a97b52); color:#fff; display:grid; place-items:center; font-weight:700; font-size:16px; border:2px solid #fff; box-shadow:var(--shadow);}
-  
+  .eyebrow{font-size:13px; color:var(--muted); font-weight:500; margin-bottom:2px;}
+  .avatars{display:flex; align-items:center;}
+  .avatars .av{width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font:700 13px "DM Sans"; color:#fff; border:2px solid #fff; box-shadow:var(--shadow);}
+  .av-a{background:linear-gradient(135deg,#d3ab84,#a97b52)}
+  .av-b{background:linear-gradient(135deg,#cbb89a,#8f7a5c)}
+  .avatars .av+.av{margin-left:-11px}
   .content{padding:0 20px;}
-  
-  /* Cards & Elements */
+
+  /* Cards */
   .card{background:var(--card); backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,.6); border-radius:24px; padding:16px; box-shadow:var(--shadow); margin-bottom:12px;}
+  .card-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;}
+  .card-head h3{font-size:18px;}
+  .count{font-size:13px; font-weight:700; color:var(--muted);}
   .hero{border-radius:26px; padding:20px; color:#fff; background:linear-gradient(135deg,#c9a27a 0%,#b98a5e 52%,#e2c9a8 100%); box-shadow:0 20px 36px -20px rgba(140,95,60,.75); margin-bottom:12px;}
   .hero-num{font-family:Fraunces,serif; font-weight:600; font-size:48px; line-height:1; margin-top:10px;}
   .hero-sub{font-size:13.5px; color:rgba(255,255,255,.92); margin-top:6px; font-weight:500;}
-  
-  /* Task Specific */
+
+  /* Pills */
+  .pills{display:flex; gap:8px; overflow-x:auto; padding:4px 16px 12px; margin:0 -20px; scrollbar-width:none;}
+  .pills::-webkit-scrollbar{display:none;}
+  .pill{flex:0 0 auto; background:var(--card); border:1px solid var(--cardborder); box-shadow:var(--shadow); border-radius:999px; padding:9px 15px; font-size:13.5px; font-weight:500; color:var(--muted); white-space:nowrap; cursor:pointer;}
+  .pill.on{background:var(--navy); color:#fff; font-weight:700;}
+
+  /* Tasks */
   .task-card{display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--line);}
   .task-card:last-child{border-bottom:0;}
   .check-circle{width:28px; height:28px; border-radius:50%; border:1.7px solid rgba(140,115,90,.5); display:grid; place-items:center; flex:0 0 auto; cursor:pointer; transition:0.2s;}
@@ -55,12 +63,21 @@
   .task-info{flex:1;}
   .task-title{font-weight:700; font-size:15.5px; transition:0.2s;}
   .task-title.done{text-decoration:line-through; color:var(--muted);}
-  
+  .nudge{width:34px; height:34px; border-radius:50%; border:0; background:rgba(169,113,75,.1); color:var(--accent); display:grid; place-items:center; cursor:pointer;}
+
+  /* Calendar */
+  .calhead{display:grid; grid-template-columns:repeat(7,1fr); gap:2px; margin-bottom:6px;}
+  .calhead span{text-align:center; font-size:11.5px; font-weight:700; color:var(--muted);}
+  .calgrid{display:grid; grid-template-columns:repeat(7,1fr); gap:2px;}
+  .cell{aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:13.5px; border-radius:12px; position:relative;}
+  .cell.today{background:var(--navy); color:#fff; font-weight:700;}
+  .cell .dot{width:5px; height:5px; border-radius:50%; background:var(--accent); position:absolute; bottom:5px;}
+
   /* Bottom Nav */
   .bottom-nav{position:absolute; left:14px; right:14px; bottom:14px; height:64px; border-radius:30px; background:var(--glass); backdrop-filter:blur(22px); border:1px solid rgba(255,255,255,.6); box-shadow:var(--shadow); display:flex; align-items:center; justify-content:space-around; padding:0 6px; z-index:40;}
   .nav-item{display:flex; flex-direction:column; align-items:center; gap:4px; padding:8px 12px; border-radius:16px; color:var(--muted); font-size:11px; font-weight:500; background:none; border:0; cursor:pointer; transition:0.2s;}
   .nav-item.on{color:var(--accent); background:rgba(169,113,75,.10); font-weight:700;}
-  
+
   /* FAB */
   .fab{position:absolute; right:20px; bottom:90px; background:var(--navy); color:#fff; border:0; border-radius:999px; padding:14px 20px; font-size:15px; font-weight:700; box-shadow:var(--shadow); cursor:pointer; z-index:30;}
   
@@ -69,6 +86,9 @@
   .sheet{background:var(--bg); width:100%; max-width:460px; border-radius:26px 26px 0 0; padding:24px 20px; animation:slideUp 0.3s ease;}
   @keyframes slideUp{from{transform:translateY(100%);} to{transform:translateY(0);}}
   .input{width:100%; padding:14px; border-radius:14px; border:1px solid rgba(140,115,90,0.3); background:#fff; font-size:16px; font-family:inherit; margin-bottom:16px; outline:none;}
+
+  .lockcard{display:flex; align-items:center; gap:12px;}
+  .lockmini{width:38px; height:38px; border-radius:13px; display:grid; place-items:center; background:rgba(169,113,75,.1); color:var(--accent);}
 </style>
 </head>
 <body>
@@ -77,97 +97,143 @@
   <div id="login-screen">
     <h1>Our Home</h1>
     <p>Welcome to our private space. Sign in to continue.</p>
-    <button id="google-login-btn" class="btn">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-      Sign in with Google
-    </button>
+    <button id="google-login-btn" class="btn">Sign in with Google</button>
   </div>
 
-  <!-- APP SHELL -->
+  <!-- APP -->
   <div id="app-screen" class="hidden">
     
-    <!-- HOME SCREEN -->
+    <!-- HOME -->
     <div id="screen-home" class="screen active">
       <header>
         <div>
-          <div style="font-size:13px; color:var(--muted); font-weight:500; margin-bottom:4px;">Welcome back</div>
-          <h1 style="font-size:28px; margin:0;">Our Home</h1>
+          <div class="eyebrow" id="today-date">Loading...</div>
+          <h1 style="font-size:28px;">Our Home</h1>
         </div>
-        <div class="user-av" id="user-av-home">?</div>
+        <div class="avatars"><span class="av av-a">A</span><span class="av av-b">D</span></div>
       </header>
       <div class="content">
         <div class="hero">
-          <div style="font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:rgba(255,255,255,0.8);">Days Together</div>
-          <div class="hero-num">1,308</div>
-          <div class="hero-sub">Since 12 Aug 2022</div>
+          <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:rgba(255,255,255,0.8);">Days Together</div>
+          <div class="hero-num" id="days-counter">0</div>
+          <div class="hero-sub">Since 9 Jan 2022</div>
         </div>
 
         <div class="card" style="cursor:pointer;" onclick="switchTab('tasks')">
-          <h3 style="font-family:Fraunces,serif; font-size:18px; margin:0 0 10px 0;">Today's Tasks</h3>
+          <div class="card-head"><h3>Today's Tasks</h3><span class="count" id="home-task-count">0</span></div>
           <div id="home-task-preview" style="font-size:14px; color:var(--muted);">Loading...</div>
         </div>
 
-        <div class="card">
-          <h3 style="font-family:Fraunces,serif; font-size:18px; margin:0 0 10px 0;">Baby Space 🔒</h3>
-          <p style="font-size:13.5px; color:var(--muted); line-height:1.5; margin:0 0 16px 0;">This space unlocks together after our akad nikah day.</p>
-          <div style="background:rgba(169,113,75,.1); color:var(--accent); padding:12px; border-radius:12px; font-size:13.5px; font-weight:700; text-align:center;">Unlock together</div>
+        <div class="card" onclick="switchTab('more')" style="cursor:pointer">
+          <div class="lockcard">
+            <div class="lockmini">🔒</div>
+            <div>
+              <div style="font-weight:700; font-size:15px;">Baby space locked</div>
+              <div style="font-size:13px; color:var(--muted);">Opens after our akad nikah</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- TASKS SCREEN -->
+    <!-- TASKS -->
     <div id="screen-tasks" class="screen">
       <header>
         <div>
-          <div style="font-size:13px; color:var(--muted); font-weight:500; margin-bottom:4px;">Shared list</div>
-          <h1 style="font-size:28px; margin:0;">Tasks</h1>
+          <div class="eyebrow">Shared list</div>
+          <h1 style="font-size:28px;">Tasks</h1>
         </div>
-        <div class="user-av" id="user-av-tasks">?</div>
+        <div class="avatars"><span class="av av-a">A</span><span class="av av-b">D</span></div>
       </header>
-      <div class="content" id="task-list">
-        <!-- Tasks render here -->
+      <div class="pills">
+        <button class="pill on" onclick="filterTasks('all')">All</button>
+        <button class="pill" onclick="filterTasks('mine')">Mine</button>
+        <button class="pill" onclick="filterTasks('done')">Done</button>
+      </div>
+      <div class="content">
+        <div class="card">
+          <div class="card-head"><h3>Your Tasks</h3></div>
+          <div id="task-list">
+            <!-- Tasks render here -->
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- PLACEHOLDER SCREENS -->
+    <!-- RESTOCK -->
     <div id="screen-restock" class="screen">
-      <header><h1 style="font-size:28px; margin:0;">Restock</h1></header>
-      <div class="content"><div class="card">Shopping list coming next!</div></div>
+      <header>
+        <div><div class="eyebrow">Shopping list</div><h1 style="font-size:28px;">Restock</h1></div>
+        <div class="avatars"><span class="av av-a">A</span><span class="av av-b">D</span></div>
+      </header>
+      <div class="content">
+        <div class="card">
+          <div class="card-head"><h3>Quick add</h3></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="pill" onclick="alert('Coming soon!')">🍚 Rice</button>
+            <button class="pill" onclick="alert('Coming soon!')">🥚 Eggs</button>
+            <button class="pill" onclick="alert('Coming soon!')">🧼 Dish soap</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="lockcard">
+            <div class="lockmini">🔒</div>
+            <div>
+              <div style="font-weight:700; font-size:15px;">Baby items locked</div>
+              <div style="font-size:13px; color:var(--muted);">Unlocks together after our akad nikah</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
+
+    <!-- CALENDAR -->
     <div id="screen-calendar" class="screen">
-      <header><h1 style="font-size:28px; margin:0;">Calendar</h1></header>
-      <div class="content"><div class="card">Events coming next!</div></div>
+      <header>
+        <div><div class="eyebrow">Our month</div><h1 style="font-size:28px;" id="cal-month-title">Calendar</h1></div>
+        <div class="avatars"><span class="av av-a">A</span><span class="av av-b">D</span></div>
+      </header>
+      <div class="content">
+        <div class="card">
+          <div class="calhead"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+          <div class="calgrid" id="calgrid"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Events</h3><span class="count" id="event-count">0</span></div>
+          <div id="event-list">
+            <p style="text-align:center; margin-top:20px; color:var(--muted);">No events yet.</p>
+          </div>
+        </div>
+      </div>
     </div>
+
+    <!-- MORE -->
     <div id="screen-more" class="screen">
-      <header><h1 style="font-size:28px; margin:0;">More</h1></header>
-      <div class="content"><div class="card">Settings and other features coming soon.</div></div>
+      <header>
+        <div><div class="eyebrow">Everything else</div><h1 style="font-size:28px;">More</h1></div>
+        <div class="avatars"><span class="av av-a">A</span><span class="av av-b">D</span></div>
+      </header>
+      <div class="content">
+        <div class="card">
+          <div class="task-card" onclick="alert('Locked until akad nikah')">
+            <div class="lockmini">🔒</div><div class="task-info"><div class="task-title">Baby records</div><div style="font-size:13px; color:var(--muted);">Locked</div></div>
+          </div>
+          <div class="task-card" onclick="alert('Coming soon')"><div class="task-info"><div class="task-title">Bills</div></div></div>
+          <div class="task-card" onclick="alert('Coming soon')"><div class="task-info"><div class="task-title">Expenses</div></div></div>
+        </div>
+      </div>
     </div>
 
-    <!-- FAB (Only shows on Tasks) -->
-    <button class="fab hidden" id="add-task-btn">+ New task</button>
+    <!-- FAB -->
+    <button class="fab hidden" id="fab-btn">+ New task</button>
 
-    <!-- BOTTOM NAV -->
+    <!-- NAV -->
     <nav class="bottom-nav">
-      <button class="nav-item on" onclick="switchTab('home')">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.7V20h13V9.7"/></svg>
-        <span>Home</span>
-      </button>
-      <button class="nav-item" onclick="switchTab('tasks')">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5.5"/><path d="m8 12 2.6 2.6L16 9.2"/></svg>
-        <span>Tasks</span>
-      </button>
-      <button class="nav-item" onclick="switchTab('restock')">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1.2 12H4.8L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-        <span>Restock</span>
-      </button>
-      <button class="nav-item" onclick="switchTab('calendar')">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="4.5"/><path d="M3.5 10h17M8 3.5v3M16 3.5v3"/></svg>
-        <span>Calendar</span>
-      </button>
-      <button class="nav-item" onclick="switchTab('more')">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="8" cy="8" r="1.5"/><circle cx="16" cy="8" r="1.5"/><circle cx="8" cy="16" r="1.5"/><circle cx="16" cy="16" r="1.5"/></svg>
-        <span>More</span>
-      </button>
+      <button class="nav-item on" onclick="switchTab('home')"><span>Home</span></button>
+      <button class="nav-item" onclick="switchTab('tasks')"><span>Tasks</span></button>
+      <button class="nav-item" onclick="switchTab('restock')"><span>Restock</span></button>
+      <button class="nav-item" onclick="switchTab('calendar')"><span>Calendar</span></button>
+      <button class="nav-item" onclick="switchTab('more')"><span>More</span></button>
     </nav>
   </div>
 
@@ -177,7 +243,19 @@
       <h2 style="font-family:Fraunces,serif; font-size:22px; margin:0 0 16px;">New Task</h2>
       <input type="text" id="new-task-input" class="input" placeholder="What needs doing?" autocomplete="off">
       <button class="btn" id="save-task-btn">Save Task</button>
-      <button style="width:100%; background:none; border:0; color:var(--muted); font-size:15px; font-weight:700; margin-top:16px; padding:10px; cursor:pointer;" id="close-modal-btn">Cancel</button>
+      <button style="width:100%; background:none; border:0; color:var(--muted); font-size:15px; font-weight:700; margin-top:16px; padding:10px; cursor:pointer;" onclick="closeAddModal()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- ADD EVENT MODAL -->
+  <div id="add-event-modal" class="modal hidden">
+    <div class="sheet">
+      <h2 style="font-family:Fraunces,serif; font-size:22px; margin:0 0 16px;">New Event</h2>
+      <input type="text" id="event-title" class="input" placeholder="Event name (e.g., Dentist)" autocomplete="off">
+      <input type="date" id="event-date" class="input">
+      <input type="time" id="event-time" class="input">
+      <button class="btn" id="save-event-btn">Save Event</button>
+      <button style="width:100%; background:none; border:0; color:var(--muted); font-size:15px; font-weight:700; margin-top:16px; padding:10px; cursor:pointer;" onclick="closeEventModal()">Cancel</button>
     </div>
   </div>
 
@@ -201,163 +279,204 @@
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
     const allowedEmails = ['shalgalaxy28@gmail.com', 'meenk942@gmail.com'];
-
-    // UI Elements
-    const loginScreen = document.getElementById('login-screen');
-    const appScreen = document.getElementById('app-screen');
-    const taskListEl = document.getElementById('task-list');
-    const homeTaskPreview = document.getElementById('home-task-preview');
     
     let currentUser = null;
+    let allTasks = [];
 
-    // Tab Switching Logic
-    window.switchTab = function(tabId) {
+    // UI Init
+    const today = new Date();
+    document.getElementById('today-date').textContent = today.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+    
+    // Calculate Days Together (Jan 9, 2022)
+    const start = new Date("2022-01-09T00:00:00");
+    const diff = Math.floor((today - start) / (1000 * 60 * 60 * 24));
+    document.getElementById('days-counter').textContent = diff.toLocaleString();
+
+    // Build Calendar Grid (Current Month)
+    const calGrid = document.getElementById('calgrid');
+    const currentMonth = today.getMonth();
+    const currentYear = today.getFullYear();
+    const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    document.getElementById('cal-month-title').textContent = monthNames[currentMonth];
+
+    const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+    const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+    
+    for(let i=0; i<firstDay; i++) {
+      calGrid.appendChild(document.createElement('div'));
+    }
+    for(let i=1; i<=daysInMonth; i++) {
+      const d = document.createElement('div');
+      d.className = 'cell' + (i === today.getDate() ? ' today' : '');
+      d.textContent = i;
+      calGrid.appendChild(d);
+    }
+
+    // Tab Navigation
+    let currentTab = 'home';
+    window.switchTab = function(tab) {
+      currentTab = tab;
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.getElementById('screen-' + tabId).classList.add('active');
-      
+      document.getElementById('screen-' + tab).classList.add('active');
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('on'));
-      document.querySelector(`.nav-item[onclick="switchTab('${tabId}')"]`).classList.add('on');
-
-      const fab = document.getElementById('add-task-btn');
-      if (tabId === 'tasks') {
+      document.querySelector(`.nav-item[onclick="switchTab('${tab}')"]`).classList.add('on');
+      
+      const fab = document.getElementById('fab-btn');
+      if (tab === 'tasks') {
         fab.classList.remove('hidden');
+        fab.textContent = '+ New task';
+        fab.onclick = () => document.getElementById('add-modal').classList.remove('hidden');
+      } else if (tab === 'calendar') {
+        fab.classList.remove('hidden');
+        fab.textContent = '+ New event';
+        fab.onclick = () => document.getElementById('add-event-modal').classList.remove('hidden');
       } else {
         fab.classList.add('hidden');
       }
     };
 
-    // Login
+    window.closeAddModal = () => { document.getElementById('add-modal').classList.add('hidden'); document.getElementById('new-task-input').value = ''; }
+    window.closeEventModal = () => { document.getElementById('add-event-modal').classList.add('hidden'); document.getElementById('event-title').value = ''; }
+
+    // Auth
     document.getElementById('google-login-btn').addEventListener('click', () => {
       signInWithPopup(auth, provider).catch((error) => alert("Login failed: " + error.message));
     });
 
-    // Auth State
     onAuthStateChanged(auth, (user) => {
       if (user) {
-        if (!allowedEmails.includes(user.email)) {
-          alert("Access Denied. This app is private.");
-          signOut(auth);
-          return;
-        }
+        if (!allowedEmails.includes(user.email)) { alert("Access Denied. This app is private."); signOut(auth); return; }
         currentUser = user;
-        loginScreen.classList.add('hidden');
-        appScreen.classList.remove('hidden');
-        
-        const initial = user.displayName ? user.displayName.charAt(0).toUpperCase() : 'U';
-        document.getElementById('user-av-home').textContent = initial;
-        document.getElementById('user-av-tasks').textContent = initial;
-        
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('app-screen').classList.remove('hidden');
         loadTasks();
+        loadEvents();
       } else {
         currentUser = null;
-        loginScreen.classList.remove('hidden');
-        appScreen.classList.add('hidden');
+        document.getElementById('login-screen').classList.remove('hidden');
+        document.getElementById('app-screen').classList.add('hidden');
       }
     });
 
-    // Load Tasks
+    // TASKS LOGIC
     function loadTasks() {
       const q = query(collection(db, "tasks"), orderBy("createdAt", "desc"));
       onSnapshot(q, (snapshot) => {
-        taskListEl.innerHTML = '';
-        let pendingCount = 0;
-
-        if (snapshot.empty) {
-          taskListEl.innerHTML = '<p style="text-align:center; margin-top:40px; color:var(--muted);">No tasks yet. Add one!</p>';
-          homeTaskPreview.textContent = "No tasks yet. Tap here to add one.";
-          return;
-        }
-
-        snapshot.forEach((docSnap) => {
-          const task = docSnap.data();
-          const id = docSnap.id;
-          if (!task.completed) pendingCount++;
-
-          // Build Task Card
-          const card = document.createElement('div');
-          card.className = 'task-card';
-          
-          const chk = document.createElement('div');
-          chk.className = 'check-circle' + (task.completed ? ' done' : '');
-          chk.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
-          chk.onclick = () => toggleTask(id, !task.completed);
-          
-          const info = document.createElement('div');
-          info.className = 'task-info';
-          
-          const title = document.createElement('div');
-          title.className = 'task-title' + (task.completed ? ' done' : '');
-          title.textContent = task.title;
-          
-          const meta = document.createElement('div');
-          meta.style.fontSize = '12px';
-          meta.style.color = 'var(--muted)';
-          meta.style.marginTop = '2px';
-          meta.textContent = "Added by " + (task.createdByName || "Us");
-          
-          info.appendChild(title);
-          info.appendChild(meta);
-          card.appendChild(chk);
-          card.appendChild(info);
-          taskListEl.appendChild(card);
-        });
-
-        // Update Home Preview
-        if (pendingCount > 0) {
-          homeTaskPreview.textContent = `You have ${pendingCount} pending task${pendingCount > 1 ? 's' : ''}.`;
-        } else {
-          homeTaskPreview.textContent = "All caught up! No pending tasks.";
-        }
-      }, (error) => {
-        taskListEl.innerHTML = '<p style="text-align:center; color:red;">Error loading tasks.</p>';
+        allTasks = [];
+        snapshot.forEach(doc => allTasks.push({ id: doc.id, ...doc.data() }));
+        renderTasks('all');
       });
     }
 
-    // Add Task
-    document.getElementById('add-task-btn').addEventListener('click', () => {
-      document.getElementById('add-modal').classList.remove('hidden');
-      document.getElementById('new-task-input').value = '';
-      document.getElementById('new-task-input').focus();
-    });
+    window.filterTasks = function(filter) {
+      document.querySelectorAll('.pills .pill').forEach(p => p.classList.remove('on'));
+      event.target.classList.add('on');
+      renderTasks(filter);
+    };
 
-    document.getElementById('close-modal-btn').addEventListener('click', () => {
-      document.getElementById('add-modal').classList.add('hidden');
-    });
+    function renderTasks(filter) {
+      const list = document.getElementById('task-list');
+      list.innerHTML = '';
+      let filtered = allTasks;
+      
+      if (filter === 'done') filtered = allTasks.filter(t => t.completed);
+      else if (filter === 'mine') filtered = allTasks.filter(t => !t.completed && t.createdBy === currentUser.uid);
+      else filtered = allTasks.filter(t => !t.completed);
+
+      if (filtered.length === 0) {
+        list.innerHTML = '<p style="text-align:center; margin-top:20px; color:var(--muted);">No tasks here!</p>';
+        document.getElementById('home-task-preview').textContent = "All caught up!";
+        document.getElementById('home-task-count').textContent = "0";
+        return;
+      }
+
+      let pendingHome = allTasks.filter(t => !t.completed).length;
+      document.getElementById('home-task-preview').textContent = `You have ${pendingHome} pending task${pendingHome>1?'s':''}.`;
+      document.getElementById('home-task-count').textContent = pendingHome;
+
+      filtered.forEach(task => {
+        const card = document.createElement('div');
+        card.className = 'task-card';
+        card.innerHTML = `
+          <div class="check-circle ${task.completed?'done':''}">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+          </div>
+          <div class="task-info">
+            <div class="task-title ${task.completed?'done':''}">${task.title}</div>
+            <div style="font-size:13px; color:var(--muted);">Added by ${task.createdByName || 'Us'}</div>
+          </div>
+          ${!task.completed ? '<button class="nudge">👋</button>' : ''}
+        `;
+        card.querySelector('.check-circle').onclick = () => toggleTask(task.id, !task.completed);
+        if(!task.completed) card.querySelector('.nudge').onclick = () => alert("Nudge sent!");
+        list.appendChild(card);
+      });
+    }
 
     document.getElementById('save-task-btn').addEventListener('click', async () => {
       const title = document.getElementById('new-task-input').value.trim();
       if (!title) return;
-      
-      const btn = document.getElementById('save-task-btn');
-      btn.disabled = true;
       try {
         await addDoc(collection(db, "tasks"), {
-          title: title,
-          completed: false,
-          createdAt: new Date(),
-          createdBy: currentUser.uid,
-          createdByName: currentUser.displayName || currentUser.email.split('@')[0]
+          title: title, completed: false, createdAt: new Date(),
+          createdBy: currentUser.uid, createdByName: currentUser.displayName || currentUser.email.split('@')[0]
         });
-        document.getElementById('add-modal').classList.add('hidden');
-      } catch (e) {
-        alert("Error saving: " + e.message);
-      }
-      btn.disabled = false;
+        closeAddModal();
+      } catch(e) { alert("Error: " + e.message); }
     });
 
-    // Toggle Task
     async function toggleTask(id, isCompleted) {
       try {
-        const taskRef = doc(db, "tasks", id);
-        await updateDoc(taskRef, {
-          completed: isCompleted,
-          completedBy: isCompleted ? currentUser.displayName : null,
-          completedAt: isCompleted ? new Date() : null
-        });
-      } catch (e) {
-        alert("Error updating: " + e.message);
-      }
+        await updateDoc(doc(db, "tasks", id), { completed: isCompleted });
+      } catch(e) { alert("Error: " + e.message); }
     }
+
+    // CALENDAR LOGIC
+    function loadEvents() {
+      const q = query(collection(db, "events"), orderBy("date", "asc"));
+      onSnapshot(q, (snapshot) => {
+        const list = document.getElementById('event-list');
+        list.innerHTML = '';
+        document.getElementById('event-count').textContent = snapshot.size;
+        
+        if (snapshot.empty) {
+          list.innerHTML = '<p style="text-align:center; margin-top:20px; color:var(--muted);">No events yet. Add one!</p>';
+          return;
+        }
+
+        snapshot.forEach(docSnap => {
+          const ev = docSnap.data();
+          const d = new Date(ev.date);
+          const dateStr = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+          
+          const card = document.createElement('div');
+          card.className = 'task-card';
+          card.innerHTML = `
+            <div class="task-info">
+              <div class="task-title">${ev.title}</div>
+              <div style="font-size:13px; color:var(--muted);">${dateStr} ${ev.time ? '· ' + ev.time : ''}</div>
+            </div>
+          `;
+          list.appendChild(card);
+        });
+      });
+    }
+
+    document.getElementById('save-event-btn').addEventListener('click', async () => {
+      const title = document.getElementById('event-title').value.trim();
+      const date = document.getElementById('event-date').value;
+      const time = document.getElementById('event-time').value;
+      
+      if (!title || !date) return alert("Please enter a title and date");
+      
+      try {
+        await addDoc(collection(db, "events"), {
+          title: title, date: date, time: time, createdAt: new Date(),
+          createdBy: currentUser.uid
+        });
+        closeEventModal();
+      } catch(e) { alert("Error: " + e.message); }
+    });
   </script>
 </body>
 </html>
